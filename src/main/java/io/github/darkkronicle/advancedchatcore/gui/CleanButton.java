@@ -46,7 +46,9 @@ public class CleanButton extends ButtonBase {
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         int relMX = mouseX - x;
         int relMY = mouseY - y;
         hovered = relMX >= 0 && relMX <= width && relMY >= 0 && relMY <= height;

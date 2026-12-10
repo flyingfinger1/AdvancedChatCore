@@ -32,9 +32,10 @@ public class WidgetLabelHoverable extends WidgetLabel {
     }
 
     @Override
-    public void postRenderHovered(
-            GuiContext ctx, int mouseX, int mouseY, boolean selected) {
-        super.postRenderHovered(ctx, mouseX, mouseY, selected);
+    public void postRenderHovered(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        super.postRenderHovered(ctx, selected);
 
         if (hoverLines == null) {
             return;

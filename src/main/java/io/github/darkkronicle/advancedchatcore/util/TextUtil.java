@@ -339,7 +339,7 @@ public class TextUtil {
 
     public static String getContent(ComponentContents content) {
         StringBuilder builder = new StringBuilder();
-        content.visit((s) -> {
+        content.visitUnbounded((s) -> {
             builder.append(s);
             return Optional.empty();
         });

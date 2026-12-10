@@ -1,7 +1,7 @@
 plugins {
     // Minecraft 26.1+ ships unobfuscated: Yarn and Mojang ProGuard mappings are
     // gone and Loom no longer remaps. See https://fabricmc.net/2026/03/14/261.html
-    id 'net.fabricmc.fabric-loom' version '1.17.12'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 

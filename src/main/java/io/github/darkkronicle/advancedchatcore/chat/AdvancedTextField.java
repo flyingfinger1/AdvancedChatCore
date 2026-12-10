@@ -24,7 +24,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -168,7 +167,7 @@ public class AdvancedTextField extends EditBox {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor gg) {
         GuiContext ctx = GuiContext.fromGuiGraphics(gg);
         // 26.x text colors are ARGB; without the alpha byte the text renders fully transparent
         // (leaving only the shadow, which looks like near-black text).
@@ -290,13 +289,13 @@ public class AdvancedTextField extends EditBox {
     @Override
     public void setCursorPosition(int cursor) {
         super.setCursorPosition(cursor);
-        this.selectionStart = Mth.clamp(getCursorPosition(), 0, getValue().length());
+        this.selectionStart = Math.clamp(getCursorPosition(), 0, getValue().length());
     }
 
     @Override
     public void setHighlightPos(int position) {
         super.setHighlightPos(position);
-        this.selectionEnd = Mth.clamp(position, 0, getValue().length());
+        this.selectionEnd = Math.clamp(position, 0, getValue().length());
     }
 
     /**

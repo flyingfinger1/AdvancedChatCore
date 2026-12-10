@@ -202,7 +202,8 @@ public class StyleFormatter {
                             return true;
                         },
                         length);
-        text.visit(formatter::updateStyle, Style.EMPTY);
+        // 26.4: visit(StyledContentConsumer, Style) gained an initial-value param (null = none).
+        text.visit(formatter::updateStyle, null, Style.EMPTY);
         return flattenText(t);
     }
 

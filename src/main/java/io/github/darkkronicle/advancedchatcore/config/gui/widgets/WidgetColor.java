@@ -31,8 +31,8 @@ public class WidgetColor extends GuiTextFieldGeneric {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTicks) {
-        super.extractWidgetRenderState(gg, mouseX, mouseY, partialTicks);
+    public void extractWidgetRenderState(GuiGraphicsExtractor gg) {
+        super.extractWidgetRenderState(gg);
         GuiContext ctx = GuiContext.fromGuiGraphics(gg);
         int y = this.y;
         RenderUtils.drawRect(ctx, this.colorX, y, 19, 19, 0xFFFFFFFF);

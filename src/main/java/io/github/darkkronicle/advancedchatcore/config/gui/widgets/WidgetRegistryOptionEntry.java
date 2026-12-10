@@ -74,7 +74,9 @@ public class WidgetRegistryOptionEntry<T extends ConfigRegistryOption<?>>
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         // Draw a lighter background for the hovered and the selected entry
         if (selected || this.isMouseOver(mouseX, mouseY)) {
             RenderUtils.drawRect(
@@ -109,13 +111,14 @@ public class WidgetRegistryOptionEntry<T extends ConfigRegistryOption<?>>
                 Colors.getInstance().getColorOrWhite("white").color(),
                 name);
 
-        super.render(ctx, mouseX, mouseY, selected);
+        super.render(ctx, selected);
     }
 
     @Override
-    public void postRenderHovered(
-            GuiContext ctx, int mouseX, int mouseY, boolean selected) {
-        super.postRenderHovered(ctx, mouseX, mouseY, selected);
+    public void postRenderHovered(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        super.postRenderHovered(ctx, selected);
 
         if (hoverLines == null) {
             return;

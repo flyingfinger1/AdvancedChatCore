@@ -58,7 +58,9 @@ public class IconButton extends CleanButton {
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean unused) {
+    public void render(GuiContext ctx, boolean unused) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         int relMX = mouseX - x;
         int relMY = mouseY - y;
         hovered = relMX >= 0 && relMX <= width && relMY >= 0 && relMY <= height;
@@ -85,7 +87,7 @@ public class IconButton extends CleanButton {
 
     @Override
     protected boolean onMouseClickedImpl(MouseButtonEvent mouseButtonEvent, boolean doubleClick) {
-        this.mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        this.mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         onClick.accept(this);
         return true;
     }

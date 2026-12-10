@@ -61,7 +61,9 @@ public abstract class WidgetConfigListEntry<TYPE> extends WidgetListEntryBase<TY
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         // Draw a lighter background for the hovered and the selected entry
         if (selected || this.isMouseOver(mouseX, mouseY)) {
             RenderUtils.drawRect(
@@ -93,7 +95,7 @@ public abstract class WidgetConfigListEntry<TYPE> extends WidgetListEntryBase<TY
 
         this.drawTextFields(ctx, mouseX, mouseY);
 
-        super.render(ctx, mouseX, mouseY, selected);
+        super.render(ctx, selected);
     }
 
     /**
@@ -111,9 +113,10 @@ public abstract class WidgetConfigListEntry<TYPE> extends WidgetListEntryBase<TY
     }
 
     @Override
-    public void postRenderHovered(
-            GuiContext ctx, int mouseX, int mouseY, boolean selected) {
-        super.postRenderHovered(ctx, mouseX, mouseY, selected);
+    public void postRenderHovered(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        super.postRenderHovered(ctx, selected);
         if (hoverLines == null) {
             return;
         }
@@ -187,7 +190,7 @@ public abstract class WidgetConfigListEntry<TYPE> extends WidgetListEntryBase<TY
             return;
         }
         for (TextFieldWrapper<GuiTextFieldGeneric> field : getTextFields()) {
-            field.draw(ctx, mouseX, mouseY);
+            field.draw(ctx);
         }
     }
 }

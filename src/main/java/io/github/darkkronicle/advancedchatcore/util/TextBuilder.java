@@ -52,7 +52,7 @@ public class TextBuilder {
     public TextBuilder append(Component text) {
         AtomicReference<Style> last = new AtomicReference<>(null);
         AtomicReference<StringBuilder> builder = new AtomicReference<>(new StringBuilder());
-        text.visit((style, asString) -> {
+        text.visitWithoutResult((style, asString) -> {
             if (last.get() == null) {
                 last.set(style);
                 builder.get().append(asString);

@@ -31,7 +31,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -418,7 +417,7 @@ public class AdvancedChatScreen extends Screen {
     public void setChatFromHistory(int i) {
         int targetIndex = this.messageHistorySize + i;
         int maxIndex = this.minecraft.gui.hud.getChat().getRecentChat().size();
-        targetIndex = Mth.clamp(targetIndex, 0, maxIndex);
+        targetIndex = Math.clamp(targetIndex, 0, maxIndex);
         if (targetIndex != this.messageHistorySize) {
             if (targetIndex == maxIndex) {
                 this.messageHistorySize = maxIndex;
@@ -444,11 +443,15 @@ public class AdvancedChatScreen extends Screen {
      * {@code addSelectableChild}/{@code addDrawableChild} are extracted by the super call.
      */
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        // 26.4: extractRenderState lost its mouse/partialTick params — read them off the extractor.
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTick = guiGraphics.partialTicks();
         this.setFocused(this.chatField);
         this.chatField.setFocused(true);
 
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
 
         // Render the chat history. In 26.x the in-game HUD (and thus the chat) is not drawn behind
         // an open Screen, so — like vanilla ChatScreen — we render the ChatComponent ourselves in
@@ -456,18 +459,18 @@ public class AdvancedChatScreen extends Screen {
         ChatComponent chat = this.minecraft.gui.hud.getChat();
         guiGraphics.nextStratum();
         chat.extractRenderState(guiGraphics, this.font, this.minecraft.gui.hud.getGuiTicks(),
-                mouseX, mouseY, ChatComponent.DisplayMode.FOREGROUND, false);
+                ChatComponent.DisplayMode.FOREGROUND, false);
 
         // Render the manually-managed MaLiLib icon buttons through the MaLiLib GuiContext.
         fi.dy.masa.malilib.render.GuiContext ctx = fi.dy.masa.malilib.render.GuiContext.fromGuiGraphics(guiGraphics);
         for (int i = 0; i < rightSideButtons.rowSize(); i++) {
             for (CleanButton b : rightSideButtons.get(i)) {
-                b.render(ctx, mouseX, mouseY, false);
+                b.render(ctx, false);
             }
         }
         for (int i = 0; i < leftSideButtons.rowSize(); i++) {
             for (CleanButton b : leftSideButtons.get(i)) {
-                b.render(ctx, mouseX, mouseY, false);
+                b.render(ctx, false);
             }
         }
 
@@ -487,7 +490,7 @@ public class AdvancedChatScreen extends Screen {
      * vanilla {@code ChatScreen} suppresses that by overriding this to extract nothing, so mirror it.
      */
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         // Intentionally empty: no blur, no menu background.
     }
 

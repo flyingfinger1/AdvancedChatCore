@@ -63,7 +63,7 @@ public abstract class WidgetConfigList<TYPE, WIDGET extends WidgetConfigListEntr
 
     @Override
     public boolean onKeyTyped(KeyEvent keyEvent) {
-        for (WidgetConfigListEntry<TYPE> widget : this.listWidgets) {
+        for (WidgetConfigListEntry<TYPE> widget : this.activeListWidgets) {
             if (widget.onKeyTyped(keyEvent)) {
                 return true;
             }

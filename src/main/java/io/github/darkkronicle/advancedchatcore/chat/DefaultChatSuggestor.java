@@ -39,13 +39,15 @@ public class DefaultChatSuggestor extends AdvancedChatScreenSection {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         // 26.2: CommandSuggestions#keyPressed now takes a KeyEvent record.
-        return this.commandSuggestor.keyPressed(new KeyEvent(keyCode, scanCode, modifiers));
+        // 26.4: KeyEvent gained a 4th component (repeat); discrete key presses pass false.
+        return this.commandSuggestor.keyPressed(new KeyEvent(keyCode, scanCode, modifiers, false));
     }
 
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         // 26.2: render(PoseStack,...) -> extractRenderState(GuiGraphicsExtractor, mouseX, mouseY).
-        this.commandSuggestor.extractRenderState(guiGraphics, mouseX, mouseY);
+        // 26.4: extractRenderState now takes only the GuiGraphicsExtractor (mouse comes from it).
+        this.commandSuggestor.extractRenderState(guiGraphics);
     }
 
     @Override

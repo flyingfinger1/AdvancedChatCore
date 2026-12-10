@@ -93,7 +93,9 @@ public class ContextMenu extends WidgetBase {
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         RenderUtils.drawRect(ctx, x, y, width, height, background.color());
         int rX = x + 2;
         int rY = y + 2;
